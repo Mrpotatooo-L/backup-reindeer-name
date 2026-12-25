@@ -1,1 +1,10 @@
-const fs=require("fs");const entry="Leftovers — eats the cookies Santa was too full for.";const outDir=process.env.MAKEFUN_OUTPUT_DIR||"/output";fs.mkdirSync(outDir,{recursive:true});fs.writeFileSync(outDir+"/entry.txt",entry+"\n","utf8");process.stdout.write(entry+"\n");
+// Naming Santa's backup reindeer for the job nobody else wants.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const line = "Leftovers — eats the cookies Santa was too full for.";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), line + "\n", "utf8");
+console.log(line);
